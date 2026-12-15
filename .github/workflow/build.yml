@@ -1,0 +1,98 @@
+name: Build i Release provaWeb
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release-web:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descarregar el codi font
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preparar variables de versió i noms d'arxiu
+        id: meta
+        run: |
+          TAG_NAME="${GITHUB_REF_NAME}"
+          ZIP_NAME="provaWeb-${TAG_NAME}.zip"
+          TXT_NAME="provaWeb-${TAG_NAME}-contingut.txt"
+          echo "tag=${TAG_NAME}" >> "$GITHUB_OUTPUT"
+          echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
+          echo "txt_name=${TXT_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Empaquetar el codi font en ZIP net
+        run: |
+          mkdir -p dist_release
+          zip -r "dist_release/${{ steps.meta.outputs.zip_name }}" . \
+            -x ".git/*" \
+            -x ".github/*" \
+            -x "dist_release/*" \
+            -x "*.DS_Store"
+
+      - name: Generar l'arxiu TXT amb el contingut de la versió
+        run: |
+          TXT_PATH="dist_release/${{ steps.meta.outputs.txt_name }}"
+          PREV_TAG=$(git describe --tags --abbrev=0 "${{ steps.meta.outputs.tag }}^" 2>/dev/null || echo "")
+
+          {
+            echo "============================================================"
+            echo "provaWeb — Resum de la versió ${{ steps.meta.outputs.tag }}"
+            echo "============================================================"
+            echo "Autora: Eva Valverde Galcerán"
+            echo "Data de generació (UTC): $(date -u '+%Y-%m-%d %H:%M:%S')"
+            echo "Commit SHA: ${GITHUB_SHA}"
+            echo "Web pública: https://evalvgal.github.io/provaWeb/"
+            echo ""
+            echo "------------------------------------------------------------"
+            echo "CANVIS INCLOSOS EN AQUESTA VERSIÓ"
+            echo "------------------------------------------------------------"
+            if [ -n "$PREV_TAG" ]; then
+              git log "${PREV_TAG}..${{ steps.meta.outputs.tag }}" --pretty=format:"- %s (%ad)" --date=short
+            else
+              git log --pretty=format:"- %s (%ad)" --date=short
+            fi
+            echo ""
+            echo ""
+            echo "------------------------------------------------------------"
+            echo "ESTRUCTURA I FITXERS INCLOSOS AL PAQUET ZIP"
+            echo "------------------------------------------------------------"
+            find . -maxdepth 3 -not -path '*/.*' -not -path './dist_release*' | sort
+          } > "$TXT_PATH"
+
+      - name: Crear la Release a provaWeb
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "provaWeb ${{ steps.meta.outputs.tag }}"
+          body_path: "dist_release/${{ steps.meta.outputs.txt_name }}"
+          draft: false
+          prerelease: ${{ contains(steps.meta.outputs.tag, 'Alpha') || contains(steps.meta.outputs.tag, 'Beta') }}
+          files: |
+            dist_release/${{ steps.meta.outputs.zip_name }}
+            dist_release/${{ steps.meta.outputs.txt_name }}
+
+      - name: Publicar release també a provaWeb-releases
+        if: ${{ env.GH_TOKEN != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_PROVAWEB_TOKEN }}
+        run: |
+          PRERELEASE_FLAG=""
+          if [[ "${{ steps.meta.outputs.tag }}" == *"Alpha"* || "${{ steps.meta.outputs.tag }}" == *"Beta"* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+
+          gh release create "${{ steps.meta.outputs.tag }}" \
+            "dist_release/${{ steps.meta.outputs.zip_name }}" \
+            "dist_release/${{ steps.meta.outputs.txt_name }}" \
+            --repo "evalvgal/provaWeb-releases" \
+            --title "provaWeb ${{ steps.meta.outputs.tag }}" \
+            --notes-file "dist_release/${{ steps.meta.outputs.txt_name }}" \
+            $PRERELEASE_FLAG
