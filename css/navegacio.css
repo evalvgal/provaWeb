@@ -1,0 +1,246 @@
+.capcalera-app {
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-vora);
+  -webkit-box-shadow: 0 2px 10px rgba(16, 42, 67, 0.04);
+  box-shadow: 0 2px 10px rgba(16, 42, 67, 0.04);
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.contenidor-capcalera {
+  max-width: var(--amplada-maxima);
+  margin: 0 auto;
+  padding: max(0.5rem, env(safe-area-inset-top)) max(var(--marge-lateral), env(safe-area-inset-right)) 0.55rem max(var(--marge-lateral), env(safe-area-inset-left));
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+body.mode-dibuix .contenidor-capcalera {
+  max-width: 100%;
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.barra-desplegables {
+  width: 100%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: end;
+  -webkit-align-items: flex-end;
+  align-items: flex-end;
+  gap: clamp(0.28rem, 0.55vw, 0.65rem);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+
+.camp-selector {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 0;
+  flex: 1 1 0;
+  min-width: 0;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.camp-selector.ocult {
+  display: none;
+}
+
+.barra-desplegables {
+  --mida-label-sel: 0.72rem;
+  --mida-text-sel: 0.9rem;
+  --alcada-sel: 38px;
+  --padding-h-sel: 0.6rem;
+  --padding-dret-sel: 1.85rem;
+}
+
+.barra-desplegables.amb-operacions {
+  --mida-label-sel: 0.65rem;
+  --mida-text-sel: 0.8rem;
+  --alcada-sel: 34px;
+  --padding-h-sel: 0.45rem;
+  --padding-dret-sel: 1.55rem;
+}
+
+.barra-desplegables.amb-operacions.amb-denominador {
+  --mida-label-sel: 0.58rem;
+  --mida-text-sel: 0.72rem;
+  --alcada-sel: 31px;
+  --padding-h-sel: 0.35rem;
+  --padding-dret-sel: 1.35rem;
+}
+
+.camp-selector label {
+  font-size: var(--mida-label-sel);
+  font-weight: 700;
+  color: var(--color-text-suau);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.camp-selector select {
+  width: 100%;
+  min-width: 0;
+  height: var(--alcada-sel);
+  min-height: var(--alcada-sel);
+  padding: 0.2rem var(--padding-dret-sel) 0.2rem var(--padding-h-sel);
+  font-family: inherit;
+  font-size: var(--mida-text-sel);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text);
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23486581' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right calc(var(--padding-h-sel) * 0.85) center;
+  background-size: clamp(10px, 1vw, 14px) clamp(10px, 1vw, 14px);
+  border: 1.5px solid var(--color-vora);
+  border-radius: var(--radi-mitja);
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, font-size 0.15s ease, height 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, font-size 0.15s ease, height 0.15s ease;
+}
+
+.camp-selector select::-ms-expand {
+  display: none;
+}
+
+.camp-selector select:focus {
+  outline: none;
+  border-color: var(--color-primari);
+  -webkit-box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+}
+
+.camp-selector select:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+body[data-perfil-pantalla="mobil"] .barra-desplegables {
+  --mida-label-sel: 0.56rem;
+  --mida-text-sel: 0.68rem;
+  --alcada-sel: 29px;
+  --padding-h-sel: 0.28rem;
+  --padding-dret-sel: 1.15rem;
+}
+
+body[data-perfil-pantalla="mobil"] .barra-desplegables.amb-operacions {
+  --mida-label-sel: 0.5rem;
+  --mida-text-sel: 0.62rem;
+  --alcada-sel: 27px;
+  --padding-h-sel: 0.22rem;
+  --padding-dret-sel: 1rem;
+}
+
+body[data-perfil-pantalla="mobil"] .barra-desplegables.amb-operacions.amb-denominador {
+  --mida-label-sel: 0.45rem;
+  --mida-text-sel: 0.56rem;
+  --alcada-sel: 25px;
+  --padding-h-sel: 0.18rem;
+  --padding-dret-sel: 0.9rem;
+}
+
+.accions-capcalera {
+  width: 100%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  gap: 0.45rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.accions-capcalera:not(.amb-eines-dibuix) {
+  -webkit-box-pack: end;
+  -webkit-justify-content: flex-end;
+  justify-content: flex-end;
+}
+
+.eines-dibuix-capcalera {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: clamp(0.25rem, 0.45vw, 0.5rem);
+  min-width: 0;
+}
+
+.eines-dibuix-capcalera.ocult {
+  display: none;
+}
+
+.accions-globals-capcalera {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.4rem;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}

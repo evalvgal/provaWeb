@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>iaDaina · Recurs Educatiu Interactiu</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/navegacio.css" />
+  <link rel="stylesheet" href="css/activitats.css" />
+</head>
+<body data-perfil-pantalla="escriptori" data-orientacio="horitzontal">
+  <header class="capcalera-app" role="banner">
+    <div class="contenidor-capcalera">
+      <nav class="barra-desplegables" aria-label="Selecció d'etapa, matèria, exercici, operació i denominador">
+        <div class="camp-selector">
+          <label for="select-etapa">1. Etapa educativa</label>
+          <select id="select-etapa">
+            <option value="">-- Selecciona l'etapa --</option>
+            <option value="infantil">Infantil (I3-I5)</option>
+            <option value="primaria">Primària</option>
+            <option value="eso">ESO</option>
+            <option value="batxillerat">Batxillerat</option>
+          </select>
+        </div>
+
+        <div class="camp-selector" id="contenidor-materia">
+          <label for="select-materia">2. Matèria / Àmbit</label>
+          <select id="select-materia" disabled>
+            <option value="">-- Selecciona primer l'etapa --</option>
+          </select>
+        </div>
+
+        <div class="camp-selector">
+          <label for="select-exercici" id="label-exercici">3. Exercici / Activitat</label>
+          <select id="select-exercici" disabled>
+            <option value="">-- Selecciona exercici --</option>
+          </select>
+        </div>
+
+        <div class="camp-selector ocult" id="contenidor-operacio">
+          <label for="select-operacio">4. Operacions</label>
+          <select id="select-operacio" disabled>
+            <option value="">-- Selecciona l'operació --</option>
+          </select>
+        </div>
+
+        <div class="camp-selector ocult" id="contenidor-denominador">
+          <label for="select-denominador">5. Denominador</label>
+          <select id="select-denominador" disabled>
+            <option value="">-- Selecciona el denominador --</option>
+          </select>
+        </div>
+      </nav>
+
+      <div class="accions-capcalera">
+        <div id="eines-dibuix-capcalera" class="eines-dibuix-capcalera ocult"></div>
+        <div class="accions-globals-capcalera">
+          <button type="button" id="btn-pantalla-completa" class="btn-secundari" title="Activar o sortir de pantalla completa (F11)">
+            Pantalla completa
+          </button>
+          <button type="button" id="btn-reiniciar" class="btn-secundari" title="Tornar a l'inici">
+            Reiniciar selecció
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="zona-principal" class="contenidor-principal" role="main">
+    <!-- Contingut renderitzat dinàmicament per js/renderitzador.js -->
+  </main>
+
+  <footer class="peu-app">
+    <span>iaDaina v0.1.0-Alpha.1 · Eva Valverde Galcerán</span>
+    <span id="info-pantalla">Optimitzat per a pissarres digitals, tauletes, Chromebooks i ordinadors</span>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
