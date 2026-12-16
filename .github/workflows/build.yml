@@ -54,12 +54,21 @@ jobs:
             echo "------------------------------------------------------------"
             echo "CANVIS INCLOSOS EN AQUESTA VERSIÓ"
             echo "------------------------------------------------------------"
+            # Rang de commits: des de l'etiqueta anterior fins a l'actual
+            # (si no n'hi ha cap d'anterior, s'inclou tot l'historial)
             if [ -n "$PREV_TAG" ]; then
-              git log "${PREV_TAG}..${{ steps.meta.outputs.tag }}" --pretty=format:"- %s (%ad)" --date=short
+              RANGE="${PREV_TAG}..${{ steps.meta.outputs.tag }}"
             else
-              git log --pretty=format:"- %s (%ad)" --date=short
+              RANGE="${{ steps.meta.outputs.tag }}"
             fi
-            echo ""
+
+            # Per a cada commit: títol i data, i a sota el subcomentari (cos del commit)
+            # indentat amb 4 espais. Les línies buides del cos s'ometen.
+            git rev-list "$RANGE" | while read -r HASH; do
+              git log -1 --pretty=format:"- %s (%ad)" --date=short "$HASH"
+              echo ""
+              git log -1 --pretty=format:"%b" "$HASH" | sed '/^[[:space:]]*$/d; s/^/    /'
+            done
             echo ""
             echo "------------------------------------------------------------"
             echo "ESTRUCTURA I FITXERS INCLOSOS AL PAQUET ZIP"
