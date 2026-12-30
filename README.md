@@ -1,4 +1,4 @@
-# 🎓 iaDainaWeb ✨ 
+# 🎓 iaDainaWeb ✨
 
 Recurs educatiu web interactiu estructurat per **estructura** (`index.html`, `css/`, `js/`) i **funcionalitat** (catàleg curricular, navegació en cascada, renderitzat de vistes i simuladors).
 
